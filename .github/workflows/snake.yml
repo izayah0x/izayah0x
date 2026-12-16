@@ -1,4 +1,5 @@
 
+
 name: Generate Snake
 
 on:
@@ -17,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Generate Snake
+      - name: Generate Black and Red Snake
         uses: Platane/snk@v3
         with:
           github_user_name: izayah0x
           outputs: |
-            dist/github-snake.svg?color_snake=%23000000&palette=github-dark
+            dist/github-snake.svg?color_snake=%23000000&color_dots=%230d0000,%23330000,%23660000,%23990000,%23cc0000,%23ff0000
 
       - name: Publish Snake
         uses: peaceiris/actions-gh-pages@v4
@@ -30,3 +31,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: output
           publish_dir: dist
+
